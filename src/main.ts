@@ -20,7 +20,7 @@ function render(): void {
   app.innerHTML = `
     <div class="min-h-screen">
       ${Navigation()}
-      ${Hero()}
+      ${Hero(state.currentTab)}
       ${TabSwitcher(state.currentTab)}
       ${BuyersSection(state.currentTab)}
       ${SellersSection(state.currentTab)}
@@ -44,6 +44,16 @@ function setupEventListeners(): void {
     });
   });
 
+  // Tab switching from hero and other buttons
+  const tabSwitchButtons = document.querySelectorAll('.tab-switch-button');
+  tabSwitchButtons.forEach(button => {
+    button.addEventListener('click', (e) => {
+      const target = e.currentTarget as HTMLButtonElement;
+      const tab = target.dataset.tab as TabType;
+      switchTab(tab, true);
+    });
+  });
+
   // Smooth scrolling for navigation
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', (e) => {
@@ -60,30 +70,21 @@ function setupEventListeners(): void {
 }
 
 // Tab switching logic
-function switchTab(tab: TabType): void {
+function switchTab(tab: TabType, scrollToSection: boolean = false): void {
   state.currentTab = tab;
   
-  // Update tab buttons
-  document.querySelectorAll('.tab-button').forEach(button => {
-    const btnTab = (button as HTMLElement).dataset.tab;
-    if (btnTab === tab) {
-      button.classList.add('text-indigo-600', 'border-b-2', 'border-indigo-600');
-      button.classList.remove('text-gray-500');
-    } else {
-      button.classList.remove('text-indigo-600', 'border-b-2', 'border-indigo-600');
-      button.classList.add('text-gray-500');
+  // Re-render the entire page to update hero
+  render();
+  
+  // Scroll to the appropriate section if needed
+  if (scrollToSection) {
+    const targetSection = document.querySelector(`[data-section="${tab}"]`);
+    if (targetSection) {
+      setTimeout(() => {
+        targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 100);
     }
-  });
-
-  // Update sections
-  document.querySelectorAll('[data-section]').forEach(section => {
-    const sectionTab = (section as HTMLElement).dataset.section;
-    if (sectionTab === tab) {
-      section.classList.remove('hidden');
-    } else {
-      section.classList.add('hidden');
-    }
-  });
+  }
 }
 
 // Initialize

@@ -56,7 +56,6 @@ export function BuyersSection(currentTab: TabType): string {
             <a href="https://car-genie-frontend.vercel.app/" target="_blank" rel="noopener noreferrer" class="inline-block bg-indigo-600 text-white px-10 py-4 rounded-lg hover:bg-indigo-700 transition font-semibold text-lg shadow-lg hover:shadow-xl">
               Try Carrie
             </a>
-            <p class="mt-4 text-sm text-gray-500">No sign-up required</p>
           </div>
         </div>
       </div>
