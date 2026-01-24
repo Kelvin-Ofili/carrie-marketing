@@ -3,13 +3,13 @@ import type { TabType } from '../types';
 export function Hero(currentTab: TabType): string {
   if (currentTab === 'sellers') {
     return `
-      <section id="home" class="pt-32 pb-20 bg-gradient-to-br from-purple-50 via-white to-indigo-50">
+      <section id="home" class="pt-32 pb-20 bg-gradient-to-br from-purple-50 via-white to-indigo-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 transition-colors">
         <div class="container mx-auto px-4">
           <div class="max-w-4xl mx-auto text-center">
-            <h1 class="text-5xl md:text-6xl font-bold text-gray-900 mb-6 leading-tight">
+            <h1 class="text-5xl md:text-6xl font-bold text-gray-900 dark:text-white mb-6 leading-tight">
               Connect with buyers who know what they want.
             </h1>
-            <p class="text-xl md:text-2xl text-gray-600 mb-12 leading-relaxed">
+            <p class="text-xl md:text-2xl text-gray-600 dark:text-gray-300 mb-12 leading-relaxed">
               Carrie brings qualified buyers directly to your inventory — no wasted time, just better leads.
             </p>
             <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
@@ -27,13 +27,13 @@ export function Hero(currentTab: TabType): string {
   }
 
   return `
-    <section id="home" class="pt-32 pb-20 bg-gradient-to-br from-indigo-50 via-white to-purple-50">
+    <section id="home" class="pt-32 pb-20 bg-gradient-to-br from-indigo-50 via-white to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 transition-colors">
       <div class="container mx-auto px-4">
         <div class="max-w-4xl mx-auto text-center">
-          <h1 class="text-5xl md:text-6xl font-bold text-gray-900 mb-6 leading-tight">
+          <h1 class="text-5xl md:text-6xl font-bold text-gray-900 dark:text-white mb-6 leading-tight">
             Find the right car — without endless searching.
           </h1>
-          <p class="text-xl md:text-2xl text-gray-600 mb-12 leading-relaxed">
+          <p class="text-xl md:text-2xl text-gray-600 dark:text-gray-300 mb-12 leading-relaxed">
             Carrie helps you discover cars that match your budget, lifestyle, and preferences by simply asking questions.
           </p>
           <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">

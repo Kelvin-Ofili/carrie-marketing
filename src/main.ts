@@ -1,5 +1,5 @@
 import './style.css'
-import type { AppState, TabType } from './types';
+import type { AppState, TabType, ThemeType } from './types';
 import { 
   Navigation, 
   Hero, 
@@ -9,13 +9,32 @@ import {
   Footer 
 } from './components';
 
+// Initialize theme from localStorage or system preference
+function getInitialTheme(): ThemeType {
+  const saved = localStorage.getItem('theme') as ThemeType | null;
+  if (saved) return saved;
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
 // State management
 const state: AppState = {
-  currentTab: 'buyers'
+  currentTab: 'buyers',
+  theme: getInitialTheme()
 };
+
+// Apply theme to document
+function applyTheme(theme: ThemeType): void {
+  if (theme === 'dark') {
+    document.documentElement.classList.add('dark');
+  } else {
+    document.documentElement.classList.remove('dark');
+  }
+  localStorage.setItem('theme', theme);
+}
 
 // Main render function
 function render(): void {
+  applyTheme(state.theme);
   const app = document.querySelector<HTMLDivElement>('#app')!;
   app.innerHTML = `
     <div class="min-h-screen">
@@ -50,9 +69,15 @@ function setupEventListeners(): void {
     button.addEventListener('click', (e) => {
       const target = e.currentTarget as HTMLButtonElement;
       const tab = target.dataset.tab as TabType;
-      switchTab(tab, true);
+      switchTab(tab);
     });
   });
+
+  // Theme toggle
+  const themeToggle = document.getElementById('theme-toggle');
+  if (themeToggle) {
+    themeToggle.addEventListener('click', toggleTheme);
+  }
 
   // Smooth scrolling for navigation
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -70,21 +95,15 @@ function setupEventListeners(): void {
 }
 
 // Tab switching logic
-function switchTab(tab: TabType, scrollToSection: boolean = false): void {
+function switchTab(tab: TabType): void {
   state.currentTab = tab;
-  
-  // Re-render the entire page to update hero
   render();
-  
-  // Scroll to the appropriate section if needed
-  if (scrollToSection) {
-    const targetSection = document.querySelector(`[data-section="${tab}"]`);
-    if (targetSection) {
-      setTimeout(() => {
-        targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 100);
-    }
-  }
+}
+
+// Theme toggle logic
+function toggleTheme(): void {
+  state.theme = state.theme === 'light' ? 'dark' : 'light';
+  applyTheme(state.theme);
 }
 
 // Initialize
