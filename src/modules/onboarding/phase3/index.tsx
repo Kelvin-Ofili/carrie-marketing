@@ -1,13 +1,19 @@
 import { useState, ChangeEvent, FormEvent } from 'react';
-import { DealershipData } from '../../../types';
 
 interface Phase3Props {
-  onComplete: (data: DealershipData) => void;
+  onComplete: (data: {
+    dbHost: string;
+    dbPort: string;
+    dbName: string;
+    dbUser: string;
+    dbPassword: string;
+  }) => void;
   onPrev: () => void;
-  dealershipData?: DealershipData;
+  isSubmitting?: boolean;
+  error?: string | null;
 }
 
-const Phase3 = ({ onComplete, onPrev, dealershipData }: Phase3Props) => {
+const Phase3 = ({ onComplete, onPrev, isSubmitting = false, error = null }: Phase3Props) => {
   const [formData, setFormData] = useState({
     dbHost: '',
     dbPort: '',
@@ -58,14 +64,9 @@ const Phase3 = ({ onComplete, onPrev, dealershipData }: Phase3Props) => {
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    // if (validateForm()) {
-    //   // In a real app, this would submit to backend
-    //   const finalData: DealershipData = {
-    //     ...dealershipData,
-    //     dbConnection: formData
-    //   };
-    //   onComplete(finalData);
-    // }
+    if (validateForm()) {
+      onComplete(formData);
+    }
   };
 
   return (
@@ -103,6 +104,18 @@ const Phase3 = ({ onComplete, onPrev, dealershipData }: Phase3Props) => {
 
           {/* Form Card */}
           <form onSubmit={handleSubmit} className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-8 md:p-12 transition-colors">
+            {/* Error Message */}
+            {error && (
+              <div className="mb-6 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-4">
+                <div className="flex items-start">
+                  <svg className="w-5 h-5 text-red-600 dark:text-red-400 mr-2 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd"></path>
+                  </svg>
+                  <p className="text-sm text-red-800 dark:text-red-200">{error}</p>
+                </div>
+              </div>
+            )}
+            
             <div className="space-y-6">
               {/* Database Host */}
               <div>
@@ -261,7 +274,8 @@ const Phase3 = ({ onComplete, onPrev, dealershipData }: Phase3Props) => {
               <button 
                 type="button"
                 onClick={onPrev}
-                className="flex-1 bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-200 px-8 py-4 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-600 transition font-semibold text-lg border-2 border-gray-300 dark:border-gray-600"
+                disabled={isSubmitting}
+                className="flex-1 bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-200 px-8 py-4 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-600 transition font-semibold text-lg border-2 border-gray-300 dark:border-gray-600 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <svg className="inline-block w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M11 17l-5-5m0 0l5-5m-5 5h12"></path>
@@ -270,12 +284,25 @@ const Phase3 = ({ onComplete, onPrev, dealershipData }: Phase3Props) => {
               </button>
               <button 
                 type="submit"
-                className="flex-1 bg-indigo-600 dark:bg-indigo-500 text-white px-8 py-4 rounded-lg hover:bg-indigo-700 dark:hover:bg-indigo-600 transition font-semibold text-lg shadow-lg hover:shadow-xl"
+                disabled={isSubmitting}
+                className="flex-1 bg-indigo-600 dark:bg-indigo-500 text-white px-8 py-4 rounded-lg hover:bg-indigo-700 dark:hover:bg-indigo-600 transition font-semibold text-lg shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                Complete Setup
-                <svg className="inline-block w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
-                </svg>
+                {isSubmitting ? (
+                  <>
+                    <svg className="inline-block w-5 h-5 mr-2 animate-spin" fill="none" viewBox="0 0 24 24">
+                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    Submitting...
+                  </>
+                ) : (
+                  <>
+                    Complete Setup
+                    <svg className="inline-block w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                  </>
+                )}
               </button>
             </div>
           </form>

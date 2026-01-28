@@ -13,14 +13,18 @@ export interface AppState {
 export interface DealershipData {
   // Phase 2 data
   dealershipName: string;
-  locations: string[];
-  staffCapacity: string;
-  inventoryRange: string;
+  contactName: string;
+  email: string;
+  phone: string;
+  locations?: string[];
+  staffCapacity?: string;
+  inventoryRange?: string;
   
   // Phase 3 data
-  email: string;
-  password: string;
-  confirmPassword: string;
-  contactName: string;
-  phone: string;
+  dbHost?: string;
+  dbPort?: string;
+  dbName?: string;
+  dbUser?: string;
+  dbPassword?: string;
 }
+

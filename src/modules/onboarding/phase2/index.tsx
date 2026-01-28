@@ -4,21 +4,19 @@ import { DealershipData } from '../../../types';
 interface Phase2Props {
   onNext: (data: DealershipData) => void;
   onPrev: () => void;
-  initialData?: DealershipData;
+  initialData?: Partial<DealershipData>;
 }
 
 const Phase2 = ({ onNext, onPrev, initialData }: Phase2Props) => {
   const [formData, setFormData] = useState<DealershipData>(
-    initialData || {
-      dealershipName: '',
-      contactName: '',
-      email: '',
-      phone: '',
-      locations: [],
-      staffCapacity: '',
-      inventoryRange: '',
-      password: '',
-      confirmPassword: ''
+    {
+      dealershipName: initialData?.dealershipName || '',
+      contactName: initialData?.contactName || '',
+      email: initialData?.email || '',
+      phone: initialData?.phone || '',
+      locations: initialData?.locations || [],
+      staffCapacity: initialData?.staffCapacity || '',
+      inventoryRange: initialData?.inventoryRange || '',
     }
   );
   const [errors, setErrors] = useState<Partial<Record<keyof DealershipData, string>>>({});
@@ -176,6 +174,55 @@ const Phase2 = ({ onNext, onPrev, initialData }: Phase2Props) => {
                 {errors.phone && (
                   <p className="mt-2 text-sm text-red-600 dark:text-red-400">{errors.phone}</p>
                 )}
+              </div>
+
+              {/* Optional Information */}
+              <div className="pt-4 border-t border-gray-200 dark:border-gray-700">
+                <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
+                  Additional Information <span className="text-gray-500 text-sm font-normal">(Optional)</span>
+                </h3>
+
+                {/* Inventory Range */}
+                <div className="mb-4">
+                  <label htmlFor="inventoryRange" className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+                    Approximate Inventory Size
+                  </label>
+                  <select
+                    id="inventoryRange"
+                    name="inventoryRange"
+                    value={formData.inventoryRange || ''}
+                    onChange={handleChange}
+                    className="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:focus:ring-indigo-400 transition"
+                  >
+                    <option value="">Select range...</option>
+                    <option value="1-50">1-50 vehicles</option>
+                    <option value="51-100">51-100 vehicles</option>
+                    <option value="101-200">101-200 vehicles</option>
+                    <option value="201-500">201-500 vehicles</option>
+                    <option value="500+">500+ vehicles</option>
+                  </select>
+                </div>
+
+                {/* Staff Capacity */}
+                <div className="mb-4">
+                  <label htmlFor="staffCapacity" className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+                    Number of Sales Staff
+                  </label>
+                  <select
+                    id="staffCapacity"
+                    name="staffCapacity"
+                    value={formData.staffCapacity || ''}
+                    onChange={handleChange}
+                    className="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:focus:ring-indigo-400 transition"
+                  >
+                    <option value="">Select range...</option>
+                    <option value="1-5">1-5 staff</option>
+                    <option value="6-10">6-10 staff</option>
+                    <option value="11-20">11-20 staff</option>
+                    <option value="21-50">21-50 staff</option>
+                    <option value="50+">50+ staff</option>
+                  </select>
+                </div>
               </div>
             </div>
 
